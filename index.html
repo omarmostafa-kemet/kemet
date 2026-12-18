@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kemet – كيميت</title>
+<meta name="claude:search" content="Kemet (كيميت, Kémet) is a trilingual Arabic, English and French app on the history of Egypt. It has a login screen with language choice, then pages for the ancient, medieval and modern eras and their dynasties. It looks like a social app with a bottom tab bar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b8801a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kemet">
+<link rel="icon" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<style>
+:root{--bg:#f6f1e7;--card:#fff;--tx:#2a2218;--mut:#7a6f5d;--ac:#b8801a;--ac2:#8a5a0c;--bd:#e4dac4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130c;--card:#241e13;--tx:#f3ead8;--mut:#a89c82;--ac:#e0a83a;--ac2:#f0c15e;--bd:#3a3121;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#app{max-width:560px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+header{padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+header b{color:var(--ac2);font-size:20px}
+header span{color:var(--mut);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;overflow-y:auto;padding:14px}
+nav{display:flex;background:var(--card);border-top:1px solid var(--bd)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 0;font-size:12px;position:relative;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:22px}
+nav button.on{color:var(--ac2);font-weight:700}
+.badge{position:absolute;top:4px;inset-inline-start:55%;background:#d33;color:#fff;border-radius:9px;font-size:10px;padding:1px 5px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.card.tap{cursor:pointer}
+.card h3{margin:0 0 4px;color:var(--ac2)}
+.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:2px 10px;font-size:12px;margin-top:6px;color:var(--mut)}
+.back{border:0;background:none;color:var(--ac2);font-size:15px;cursor:pointer;padding:0 0 10px}
+.login{padding:24px 18px;overflow-y:auto;height:100%}
+.login h1{text-align:center;color:var(--ac2);margin:10px 0 2px;font-size:40px}
+.login p{text-align:center;color:var(--mut);margin:0 0 18px}
+.langs{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.langs button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px;cursor:pointer}
+.langs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input{width:100%;padding:13px;margin-bottom:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-size:16px}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.lnk{background:none;border:0;color:var(--ac2);margin-top:12px;width:100%;cursor:pointer;font-size:14px}
+.err{color:#d33;font-size:14px;min-height:20px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.agent{background:linear-gradient(135deg,#b8801a,#7a4e08);color:#fff;border-radius:16px;padding:12px;margin-bottom:12px}
+.agent .top{display:flex;gap:8px}
+.agent .play{flex:1;padding:13px;border:0;border-radius:12px;background:#fff;color:#6b4506;font-size:16px;font-weight:700;cursor:pointer}
+.agent .stop{width:52px;border:0;border-radius:12px;background:rgba(255,255,255,.25);color:#fff;font-size:18px;cursor:pointer}
+.agent .sp{display:flex;gap:6px;margin-top:8px}
+.agent .sp button{flex:1;border:0;border-radius:10px;padding:6px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer}
+.agent .sp button.on{background:#fff;color:#6b4506}
+.agent .m{font-size:13px;margin-top:8px;line-height:1.6}
+.agent .tr{margin-top:10px;border-top:1px solid rgba(255,255,255,.25);padding-top:8px;max-height:230px;overflow-y:auto}
+.agent .tr h4{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.85)}
+.agent .tr p{margin:0 0 4px;padding:4px 8px;border-radius:8px;font-size:13px;line-height:1.65;color:rgba(255,255,255,.78);transition:background .15s,color .15s}
+.agent .tr p.cur{background:rgba(255,255,255,.24);color:#fff;font-weight:600}
+.pt{display:flex;gap:10px;align-items:flex-start;line-height:1.8}
+.pt span{color:var(--ac)}
+.pn{display:flex;gap:8px}
+.pn button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--ac2);cursor:pointer;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var T={
+sub:["تاريخ مصر عبر العصور","The History of Egypt","L’histoire de l’Égypte"],
+lang:["اختر لغتك","Choose your language","Choisissez votre langue"],
+email:["البريد الإلكتروني","Email","E-mail"],
+pass:["كلمة المرور (٦ أحرف على الأقل)","Password (min. 6 characters)","Mot de passe (6 caractères min.)"],
+login:["تسجيل الدخول","Log in","Se connecter"],
+signup:["إنشاء حساب","Create account","Créer un compte"],
+toSign:["ليس لديك حساب؟ أنشئ حساباً","No account? Sign up","Pas de compte ? Inscrivez-vous"],
+toLog:["لديك حساب؟ سجّل الدخول","Have an account? Log in","Déjà un compte ? Connectez-vous"],
+badMail:["أدخل بريداً إلكترونياً حقيقياً وصحيحاً","Enter a real, valid email address","Saisissez une adresse e-mail réelle et valide"],
+shortPw:["كلمة المرور أقل من ٦ أحرف","Password is under 6 characters","Mot de passe trop court (6 min.)"],
+noUser:["لا يوجد حساب بهذا البريد","No account with this email","Aucun compte avec cet e-mail"],
+badPw:["كلمة المرور غير صحيحة","Wrong password","Mot de passe incorrect"],
+exists:["هذا البريد مسجّل بالفعل","This email is already registered","Cet e-mail est déjà inscrit"],
+home:["التاريخ","History","Histoire"],notif:["الإشعارات","Notifications","Notifications"],info:["معلوماتي","My info","Mon profil"],
+eras:["العصور","Eras","Époques"],per:["حقبة","periods","périodes"],
+back:["رجوع","Back","Retour"],out:["تسجيل الخروج","Log out","Se déconnecter"],
+now:["أنت الآن في","You are in","Vous êtes dans"],
+dur:["المدة","Duration","Durée"],yrs:["سنة","years","ans"],present:["اليوم","today","aujourd’hui"],
+acct:["الحساب","Account","Compte"],lg:["اللغة","Language","Langue"],
+about:["عن التطبيق","About","À propos"],
+aboutT:["كيميت هو الاسم المصري القديم لمصر، أي «الأرض السوداء». يعرض التطبيق تاريخ مصر من بداية الحضارة حتى اليوم.","Kemet is the ancient Egyptian name for Egypt, “the Black Land”. The app covers Egypt’s history from the dawn of its civilisation to today.","Kémet est le nom de l’Égypte antique, « la Terre noire ». L’application couvre l’histoire de l’Égypte des origines à nos jours."],
+listen:["استمع للشرح","Listen","Écouter"],pause:["إيقاف مؤقت","Pause","Pause"],resume:["متابعة","Resume","Reprendre"],
+pts:["أهم النقاط","Key points","Points clés"],
+install:["تثبيت على الموبايل","Install on your phone","Installer sur le téléphone"],
+installT:["آيفون: افتح الرابط في Safari ثم زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». أندرويد: افتحه في Chrome ثم القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».","iPhone: open the link in Safari, tap Share, then “Add to Home Screen”. Android: open it in Chrome, tap the ⋮ menu, then “Install app” or “Add to Home screen”.","iPhone : ouvrez le lien dans Safari, touchez Partager puis « Sur l’écran d’accueil ». Android : ouvrez-le dans Chrome, menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil »."],
+noVoice:["لا يوجد صوت عربي على جهازك. نزّل صوتاً عربياً من إعدادات الجهاز (تحويل النص إلى كلام) ثم جرّب مرة أخرى.","No voice for this language was found on your device.","Aucune voix pour cette langue n’a été trouvée sur votre appareil."],
+noTTS:["المتصفح لا يدعم القراءة الصوتية.","Your browser does not support speech.","Votre navigateur ne prend pas en charge la synthèse vocale."],
+tr:["الشرح المكتوب","Transcript","Transcription"]
+};
+var N=[
+[["مرحباً بك في كيميت! ابدأ من العصور القديمة.","Welcome to Kemet! Start with the Ancient Era.","Bienvenue sur Kemet ! Commencez par l’Antiquité."],"👑"],
+[["تعرّف على الأسرات الفرعونية من الأولى حتى الثلاثين.","Explore the pharaonic dynasties, from the 1st to the 30th.","Découvrez les dynasties pharaoniques, de la 1re à la 30e."],"🏺"],
+[["تصفّح العصور الوسطى والحديثة حتى اليوم.","Browse the medieval and modern eras up to today.","Parcourez le Moyen Âge et l’époque moderne jusqu’à aujourd’hui."],"🕌"]];
+var E=[
+{n:["العصر القديم","Ancient Era","Époque antique"],s:-3100,e:641,i:"🔺",
+ p:[
+ [["عصر ما قبل الأسرات","Predynastic Period","Période prédynastique"],-5300,-3100,["ثقافات البداري ونقادة والزراعة على ضفاف النيل.","Badarian and Naqada cultures; farming along the Nile.","Cultures badarienne et nagadienne ; agriculture le long du Nil."]],
+ [["الأسرتان ١–٢ (العصر العتيق)","Dynasties 1–2 (Early Dynastic)","Dynasties 1–2 (période thinite)"],-3100,-2686,["توحيد القطرين على يد نارمر (مينا) وعاصمتها منف.","Narmer (Menes) unifies the Two Lands; capital at Memphis.","Narmer (Ménès) unifie les Deux Terres ; capitale : Memphis."]],
+ [["الدولة القديمة (الأسر ٣–٦)","Old Kingdom (Dyn. 3–6)","Ancien Empire (dyn. 3–6)"],-2686,-2181,["عصر بناة الأهرام: زوسر وخوفو وخفرع ومنكاورع.","Age of the pyramid builders: Djoser, Khufu, Khafre, Menkaure.","Âge des pyramides : Djéser, Khéops, Khéphren, Mykérinos."]],
+ [["الفترة الانتقالية الأولى (الأسر ٧–١١ المبكرة)","First Intermediate Period","Première Période intermédiaire"],-2181,-2055,["تفكك الحكم المركزي وتعدد الأقاليم المتنازعة.","Central rule fragments into rival regions.","Le pouvoir central se morcelle en régions rivales."]],
+ [["الدولة الوسطى (الأسر ١١–١٣)","Middle Kingdom (Dyn. 11–13)","Moyen Empire (dyn. 11–13)"],-2055,-1650,["أعاد منتوحتب الثاني توحيد البلاد؛ ازدهر الأدب والفن.","Mentuhotep II reunifies Egypt; literature and art flourish.","Montouhotep II réunifie le pays ; essor des lettres et des arts."]],
+ [["الفترة الانتقالية الثانية (الأسر ١٤–١٧)","Second Intermediate Period","Deuxième Période intermédiaire"],-1650,-1550,["حكم الهكسوس في الدلتا وبقاء طيبة مستقلة.","Hyksos rule the Delta while Thebes stays independent.","Les Hyksôs dominent le Delta ; Thèbes reste indépendante."]],
+ [["الدولة الحديثة (الأسر ١٨–٢٠)","New Kingdom (Dyn. 18–20)","Nouvel Empire (dyn. 18–20)"],-1550,-1069,["أحمس يطرد الهكسوس؛ حتشبسوت وتحتمس الثالث وإخناتون وتوت عنخ آمون ورمسيس الثاني.","Ahmose expels the Hyksos; Hatshepsut, Thutmose III, Akhenaten, Tutankhamun, Ramesses II.","Ahmosis chasse les Hyksôs ; Hatchepsout, Thoutmosis III, Akhénaton, Toutânkhamon, Ramsès II."]],
+ [["الفترة الانتقالية الثالثة (الأسر ٢١–٢٥)","Third Intermediate Period","Troisième Période intermédiaire"],-1069,-664,["انقسام بين تانيس وطيبة، ثم حكم ليبي ونوبي (كوشي).","Split between Tanis and Thebes, then Libyan and Kushite rule.","Division entre Tanis et Thèbes, puis règnes libyen et koushite."]],
+ [["العصر المتأخر (الأسر ٢٦–٣١)","Late Period (Dyn. 26–31)","Basse époque (dyn. 26–31)"],-664,-332,["الأسرة الصاوية، ثم الحكم الفارسي، وآخر ملوك مصر الوطنيين نختنبو الثاني.","Saite dynasty, Persian rule, and the last native king, Nectanebo II.","Dynastie saïte, domination perse, dernier roi indigène : Nectanébo II."]],
+ [["العصر البطلمي","Ptolemaic Period","Époque ptolémaïque"],-332,-30,["فتح الإسكندر الأكبر مصر؛ الإسكندرية عاصمة، وتنتهي بكليوباترا السابعة.","Alexander the Great conquers Egypt; Alexandria is the capital; ends with Cleopatra VII.","Alexandre le Grand conquiert l’Égypte ; Alexandrie capitale ; fin avec Cléopâtre VII."]],
+ [["العصر الروماني","Roman Period","Époque romaine"],-30,395,["مصر ولاية رومانية وسلة غلال الإمبراطورية؛ وانتشار المسيحية.","Egypt is a Roman province and the empire’s granary; Christianity spreads.","L’Égypte est une province romaine, grenier de l’Empire ; le christianisme se répand."]],
+ [["العصر البيزنطي","Byzantine Period","Époque byzantine"],395,641,["مصر تحت الإمبراطورية البيزنطية حتى الفتح العربي.","Egypt under the Byzantine Empire until the Arab conquest.","L’Égypte sous l’Empire byzantin jusqu’à la conquête arabe."]]
+ ]},
+{n:["العصور الوسطى","Medieval Era","Moyen Âge"],s:641,e:1517,i:"🕌",
+ p:[
+ [["الفتح العربي والخلافة الراشدة","Arab Conquest & Rashidun","Conquête arabe et Rachidoun"],641,661,["عمرو بن العاص يفتح مصر ويؤسس الفسطاط.","Amr ibn al-As conquers Egypt and founds Fustat.","Amr ibn al-As conquiert l’Égypte et fonde Fostat."]],
+ [["العصر الأموي","Umayyad Period","Période omeyyade"],661,750,["مصر ولاية تابعة للخلافة الأموية في دمشق.","Egypt is a province of the Umayyad Caliphate in Damascus.","L’Égypte est une province du califat omeyyade de Damas."]],
+ [["ولاة العباسيين","Abbasid Governors","Gouverneurs abbassides"],750,868,["حكم الولاة من بغداد وتأسيس مدينة العسكر.","Governors rule from Baghdad; al-Askar city is founded.","Des gouverneurs envoyés de Bagdad ; fondation d’al-Askar."]],
+ [["الدولة الطولونية","Tulunid Dynasty","Dynastie toulounide"],868,905,["أحمد بن طولون يستقل بمصر ويبني جامعه الشهير.","Ahmad ibn Tulun makes Egypt autonomous and builds his famous mosque.","Ahmad ibn Touloun rend l’Égypte autonome et bâtit sa célèbre mosquée."]],
+ [["الدولة العباسية الثانية","Second Abbasid Period","Seconde période abbasside"],905,935,["عادت مصر ولاية عباسية مباشرة بعد سقوط الطولونيين، يتولاها ولاة من بغداد حتى قيام الدولة الإخشيدية.","Egypt returns to direct Abbasid rule after the Tulunids fall. Governors sent from Baghdad govern it until the Ikhshidids rise.","L’Égypte revient sous l’autorité abbasside directe après la chute des Toulounides. Des gouverneurs envoyés de Bagdad la gouvernent jusqu’à l’avènement des Ikhchidides."]],
+ [["الدولة الإخشيدية","Ikhshidid Dynasty","Dynastie ikhchidide"],935,969,["محمد بن طغج الإخشيد يحكم مصر والشام.","Muhammad ibn Tughj al-Ikhshid rules Egypt and Syria.","Muhammad ibn Toughdj al-Ikhchid gouverne l’Égypte et la Syrie."]],
+ [["الدولة الفاطمية","Fatimid Caliphate","Califat fatimide"],969,1171,["تأسيس القاهرة (٩٦٩) والجامع الأزهر.","Cairo is founded (969) along with Al-Azhar Mosque.","Fondation du Caire (969) et de la mosquée Al-Azhar."]],
+ [["الدولة الأيوبية","Ayyubid Dynasty","Dynastie ayyoubide"],1171,1250,["صلاح الدين يحرر القدس (١١٨٧) ويصدّ الحملات الصليبية.","Saladin retakes Jerusalem (1187) and resists the Crusades.","Saladin reprend Jérusalem (1187) et résiste aux croisades."]],
+ [["دولة المماليك","Mamluk Sultanate","Sultanat mamelouk"],1250,1517,["الظاهر بيبرس وعين جالوت (١٢٦٠) التي أوقفت المغول.","Baibars and the Battle of Ain Jalut (1260), which stopped the Mongols.","Baybars et la bataille d’Aïn Djalout (1260), qui arrête les Mongols."]]
+ ]},
+{n:["العصر الحديث","Modern Era","Époque moderne"],s:1517,e:null,i:"🏛️",
+ p:[
+ [["العصر العثماني","Ottoman Period","Période ottomane"],1517,1798,["السلطان سليم الأول يضم مصر بعد معركة الريدانية.","Sultan Selim I annexes Egypt after the Battle of Ridaniya.","Selim Ier annexe l’Égypte après la bataille de Ridaniya."]],
+ [["الحملة الفرنسية","French Expedition","Expédition française"],1798,1801,["حملة نابليون؛ اكتشاف حجر رشيد (١٧٩٩).","Napoleon’s campaign; the Rosetta Stone is found (1799).","Campagne de Napoléon ; découverte de la pierre de Rosette (1799)."]],
+ [["أسرة محمد علي والخديوية","Muhammad Ali Dynasty & Khedivate","Dynastie de Méhémet Ali et khédivat"],1805,1914,["بناء الدولة الحديثة، وافتتاح قناة السويس (١٨٦٩)، والاحتلال البريطاني (١٨٨٢).","Modern state-building, the Suez Canal opens (1869), British occupation (1882).","Construction de l’État moderne, canal de Suez (1869), occupation britannique (1882)."]],
+ [["السلطنة والحماية البريطانية","Sultanate & British Protectorate","Sultanat et protectorat britannique"],1914,1922,["ثورة ١٩١٩ بقيادة سعد زغلول.","The 1919 Revolution led by Saad Zaghloul.","Révolution de 1919 menée par Saad Zaghloul."]],
+ [["المملكة المصرية","Kingdom of Egypt","Royaume d’Égypte"],1922,1953,["استقلال مصر ودستور ١٩٢٣، وتنتهي بثورة يوليو ١٩٥٢.","Independence and the 1923 constitution; ends with the July 1952 Revolution.","Indépendance et constitution de 1923 ; fin avec la révolution de juillet 1952."]],
+ [["الجمهورية","Republic","République"],1953,null,["إعلان الجمهورية، ناصر والسد العالي، ثم السادات وحرب أكتوبر ١٩٧٣، وثورة يناير ٢٠١١.","Republic proclaimed; Nasser and the High Dam, Sadat and the 1973 War, the January 2011 Revolution.","République proclamée ; Nasser et le haut barrage, Sadate et la guerre de 1973, révolution de janvier 2011."]]
+ ]}
+];
+var L=0,mode="login",view={tab:"home",era:null,per:null},user=null,FAKE=/^(example|test|tests|fake|mailinator|yopmail|10minutemail|guerrillamail|trashmail|tempmail|sharklasers|domain|email|mail)\.(com|net|org)$/i;
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function J(k){try{return JSON.parse(st(k)||"{}")}catch(e){return{}}}
+function t(k){return T[k][L]}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function yr(y){if(y===null)return t("present");return y<0?Math.abs(y)+[" ق.م"," BCE"," av. J.-C."][L]:String(y)}
+function rng(s,e){return yr(s)+" – "+yr(e)}
+function dur(s,e){var n=(e===null?2026:e)-s;if(s<0&&e!==null&&e>0)n--;return n}
+function hash(s){var d=new TextEncoder().encode("kemet:"+s);return crypto.subtle.digest("SHA-256",d).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+function validMail(m){if(!/^[a-z0-9]([a-z0-9._%+-]{0,62}[a-z0-9])?@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(m)||/\.\./.test(m))return false;var p=m.split("@"),lo=p[0].toLowerCase();if(FAKE.test(p[1])||/^(test|abc|asd|aaa+|xxx+|qwe|user|fake|a|1+)$/.test(lo))return false;return true}
+function setDir(){document.documentElement.lang=["ar","en","fr"][L];document.documentElement.dir=L?"ltr":"rtl";st("kemet_lang",String(L))}
+function $(id){return document.getElementById(id)}
+function renderLogin(msg){
+ setDir();
+ var names=["العربية","English","Français"];
+ $("app").innerHTML='<div class="login"><h1>'+["كيميت","Kemet","Kémet"][L]+'</h1><p>'+t("sub")+'</p><p style="margin-bottom:8px">'+t("lang")+'</p><div class="langs">'+names.map(function(n,i){return '<button class="'+(i==L?"on":"")+'" onclick="pick('+i+')">'+n+'</button>'}).join("")+'</div><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="'+t("email")+'" dir="ltr"><input id="pw" type="password" autocomplete="'+(mode=="login"?"current-password":"new-password")+'" placeholder="'+t("pass")+'" dir="ltr"><div class="err" id="er">'+(msg||"")+'</div><button class="btn" onclick="go()">'+t(mode)+'</button><button class="lnk" onclick="mode=mode==\'login\'?\'signup\':\'login\';renderLogin()">'+t(mode=="login"?"toSign":"toLog")+'</button></div>'}
+function pick(i){var e=$("em")?$("em").value:"";L=i;renderLogin();$("em").value=e}
+function go(){
+ var m=$("em").value.trim().toLowerCase(),p=$("pw").value,users=J("kemet_users");
+ if(!validMail(m))return $("er").textContent=t("badMail");
+ if(p.length<6)return $("er").textContent=t("shortPw");
+ hash(m+p).then(function(h){
+  if(mode=="signup"){if(users[m])return $("er").textContent=t("exists");users[m]=h;st("kemet_users",JSON.stringify(users))}
+  else{if(!users[m])return $("er").textContent=t("noUser");if(users[m]!==h)return $("er").textContent=t("badPw")}
+  user=m;st("kemet_session",m);view={tab:"home",era:null,per:null};renderApp()})}
+function nav(tab){view={tab:tab,era:null,per:null};if(tab=="notif")st("kemet_seen","1");renderApp()}
+function renderApp(){
+ stopSay();setDir();
+ var where=t(view.tab),sub="";
+ if(view.tab=="home"){if(view.era!==null){where=E[view.era].n[L];if(view.per!==null)where+=" › "+E[view.era].p[view.per][0][L]}}
+ var unseen=st("kemet_seen")?0:N.length,body="";
+ if(view.tab=="home"){
+  if(view.era===null){body='<h3 style="margin:0 0 10px">'+t("eras")+'</h3>'+E.map(function(e,i){return '<div class="card tap" onclick="view.era='+i+';renderApp()"><h3>'+e.i+' '+e.n[L]+'</h3><div class="mut">'+rng(e.s,e.e)+'</div><span class="pill">'+e.p.length+' '+t("per")+'</span></div>'}).join("")}
+  else if(view.per===null){var e=E[view.era];SP.txt=eraSp(e);body='<button class="back" onclick="view.era=null;renderApp()">'+(L?"‹ ":"› ")+t("back")+'</button><div class="card"><h3>'+e.i+' '+e.n[L]+'</h3><div class="mut">'+rng(e.s,e.e)+'</div></div><div class="agent" id="agent">'+agentHTML()+'</div>'+e.p.map(function(p,i){return '<div class="card tap" onclick="view.per='+i+';renderApp()"><h3>'+p[0][L]+'</h3><div class="mut">'+rng(p[1],p[2])+'</div></div>'}).join("")}
+  else{var P=E[view.era].p,p=P[view.per],ps=p[3][L].split(/[;؛:]\s*/).filter(Boolean),pv=P[view.per-1],nx=P[view.per+1];SP.txt=perSp(p);body='<button class="back" onclick="view.per=null;renderApp()">'+(L?"‹ ":"› ")+t("back")+'</button><div class="card"><h3>'+p[0][L]+'</h3><span class="pill">📅 '+rng(p[1],p[2])+'</span> <span class="pill">⏳ '+dur(p[1],p[2])+' '+t("yrs")+'</span> <span class="pill">'+E[view.era].n[L]+'</span></div><div class="agent" id="agent">'+agentHTML()+'</div><h3 style="margin:14px 0 8px">'+t("pts")+'</h3>'+ps.map(function(x){return '<div class="card pt"><span>◆</span><div>'+x.replace(/\.$/,"")+'</div></div>'}).join("")+'<div class="pn">'+(pv?'<button onclick="view.per='+(view.per-1)+';renderApp()">'+(L?"‹ ":"› ")+pv[0][L]+'</button>':"")+(nx?'<button onclick="view.per='+(view.per+1)+';renderApp()">'+nx[0][L]+(L?" ›":" ‹")+'</button>':"")+'</div>'}}
+ else if(view.tab=="notif"){body=N.map(function(n){return '<div class="card" style="display:flex;gap:10px;align-items:center"><span style="font-size:26px">'+n[1]+'</span><span>'+n[0][L]+'</span></div>'}).join("")}
+ else{body='<div class="card"><h3>'+t("acct")+'</h3><div class="mut" dir="ltr" style="text-align:start">'+esc(user)+'</div></div><div class="card"><h3>'+t("lg")+'</h3><div class="langs" style="margin:0">'+["العربية","English","Français"].map(function(n,i){return '<button class="'+(i==L?"on":"")+'" onclick="L='+i+';renderApp()">'+n+'</button>'}).join("")+'</div></div><div class="card"><h3>'+t("about")+'</h3><p class="mut" style="line-height:1.8">'+t("aboutT")+'</p></div><div class="card"><h3>📲 '+t("install")+'</h3><p class="mut" style="line-height:1.9">'+t("installT")+'</p></div><button class="btn" onclick="logout()">'+t("out")+'</button>'}
+ var tabs=[["home","🏛️"],["notif","🔔"],["info","👤"]];
+ $("app").innerHTML='<header><b>'+["كيميت","Kemet","Kémet"][L]+'</b><span>'+t("now")+': '+where+'</span></header><main>'+body+'</main><nav>'+tabs.map(function(x){return '<button class="'+(view.tab==x[0]?"on":"")+'" onclick="nav(\''+x[0]+'\')"><i>'+x[1]+'</i>'+t(x[0])+(x[0]=="notif"&&unseen?'<span class="badge">'+unseen+'</span>':"")+'</button>'}).join("")+'</nav>';
+ var m=document.querySelector("main");if(m)m.scrollTop=0}
+var SP={rate:1,on:false,pause:false,q:[],i:0,tok:0,txt:"",msg:""},LC=["ar-EG","en-US","fr-FR"];
+function linesFor(txt){return clean(txt||"").replace(/([.!?؟؛;:])\s+/g,"$1\n").split("\n").filter(function(x){return x.trim()})}
+function hl(){var box=$("tr");if(!box)return;var c=box.children,i;for(i=0;i<c.length;i++){c[i].className=(SP.on&&i===SP.i)?"cur":""}var cur=c[SP.i];if(cur&&SP.on&&cur.scrollIntoView){try{cur.scrollIntoView({block:"nearest"})}catch(e){}}}
+function dtxt(s,e){var a=yr(s),b=e===null?null:yr(e);return [b?"من "+a+" إلى "+b:"من "+a+" إلى اليوم",b?"From "+a+" to "+b:"From "+a+" to today",b?"De "+a+" à "+b:"De "+a+" à aujourd’hui"][L]}
+function eraSp(e){return e.n[L]+". "+dtxt(e.s,e.e)+". "+e.p.map(function(p){return p[0][L]+", "+dtxt(p[1],p[2])}).join(". ")}
+function perSp(p){var n=dur(p[1],p[2]);return p[0][L]+". "+dtxt(p[1],p[2])+". "+["المدة نحو "+n+" سنة","It lasted about "+n+" years","Durée : environ "+n+" ans"][L]+". "+p[3][L]}
+function clean(s){return s.replace(/ ق\.م/g," قبل الميلاد").replace(/ av\. J\.-C\./g," avant Jésus-Christ").replace(/ BCE/g," B C E").replace(/Dyn\./g,"Dynasties").replace(/dyn\./g,"dynasties").replace(/–/g,[" إلى "," to "," à "][L])}
+function voiceFor(){var vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}var pre=[["ar-EG","ar-SA","ar"],["en-US","en-GB","en"],["fr-FR","fr-CA","fr"]][L],best=null;for(var i=0;i<pre.length&&!best;i++){var c=vs.filter(function(v){return v.lang.replace("_","-").toLowerCase().indexOf(pre[i].toLowerCase())==0});best=c.filter(function(v){return /google|neural|natural|online|enhanced|premium|hoda|salma|shakir|laila|majed|maged|zariyah/i.test(v.name)})[0]||c[0]||null}return best}
+function agentHTML(){var b=!SP.on?"🔊 "+t("listen"):SP.pause?"▶ "+t("resume"):"⏸ "+t("pause");var q=(SP.on&&SP.q.length)?SP.q:linesFor(SP.txt);var tr=q.length?'<div class="tr" id="tr"><h4>'+t("tr")+'</h4>'+q.map(function(x,i){return '<p class="'+(SP.on&&i===SP.i?"cur":"")+'">'+esc(x)+'</p>'}).join("")+'</div>':"";return '<div class="top"><button class="play" onclick="mainBtn()">'+b+'</button>'+(SP.on?'<button class="stop" onclick="stopSay()">⏹</button>':"")+'</div><div class="sp">'+[0.8,1,1.25].map(function(r){return '<button class="'+(SP.rate==r?"on":"")+'" onclick="setRate('+r+')">'+r+'×</button>'}).join("")+'</div>'+(SP.msg?'<div class="m">'+SP.msg+'</div>':"")+tr}
+function ui(){var a=$("agent");if(a)a.innerHTML=agentHTML()}
+function run(){var my=++SP.tok,v=voiceFor();try{speechSynthesis.cancel()}catch(e){}setTimeout(function nx(){if(my!==SP.tok)return;if(SP.i>=SP.q.length){SP.on=false;SP.pause=false;SP.i=0;ui();return}hl();var u=new SpeechSynthesisUtterance(SP.q[SP.i]);u.lang=v?v.lang.replace("_","-"):LC[L];if(v)u.voice=v;u.rate=SP.rate*(L==0?0.95:1);u.onend=function(){if(my===SP.tok){SP.i++;nx()}};u.onerror=function(e){if(my===SP.tok&&e.error!=="canceled"&&e.error!=="interrupted"){SP.i++;nx()}};speechSynthesis.speak(u)},80)}
+function say(txt){if(!window.speechSynthesis){SP.msg=t("noTTS");return ui()}var v=voiceFor(),all=speechSynthesis.getVoices();SP.msg=(all.length&&!v)?t("noVoice"):"";SP.q=linesFor(txt);SP.i=0;SP.on=true;SP.pause=false;ui();run()}
+function mainBtn(){if(!SP.on)say(SP.txt);else if(SP.pause){SP.pause=false;ui();run()}else{SP.pause=true;SP.tok++;try{speechSynthesis.cancel()}catch(e){}ui()}}
+function stopSay(){SP.tok++;SP.on=false;SP.pause=false;SP.i=0;SP.msg="";try{speechSynthesis.cancel()}catch(e){}ui()}
+function setRate(r){SP.rate=r;if(SP.on&&!SP.pause)run();else ui()}
+function logout(){st("kemet_session","");user=null;mode="login";renderLogin()}
+(function(){var l=parseInt(st("kemet_lang"),10);if(l>=0&&l<3)L=l;else{var n=(navigator.language||"ar").slice(0,2);L=n=="en"?1:n=="fr"?2:0}
+ var s=st("kemet_session"),u=J("kemet_users");if(s&&u[s]){user=s;renderApp()}else renderLogin()})();
+try{if(/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}}catch(e){}
+</script>
+</body>
+</html>

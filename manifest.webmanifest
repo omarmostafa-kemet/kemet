@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Kemet – كيميت",
+  "short_name": "Kemet",
+  "description": "تاريخ مصر عبر العصور بالعربية والإنجليزية والفرنسية. The history of Egypt in Arabic, English and French.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1e7",
+  "theme_color": "#b8801a",
+  "categories": ["education", "books", "history"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
